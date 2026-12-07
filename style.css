@@ -39,21 +39,30 @@ body {
 .topo h1 { font-size: 1.35rem; line-height: 1.2; }
 .subtitulo { font-size: .86rem; opacity: .92; margin-top: 2px; }
 
+/* Grade de 5 colunas iguais: as 5 abas ficam SEMPRE visíveis e clicáveis,
+   em qualquer largura, sem rolagem horizontal. Antes era flex com
+   flex-shrink:0 + nowrap + overflow-x:auto — a barra media ~545px e, num
+   celular de 360–390px, a aba Configurações (e parte do Histórico) ficava
+   fora da tela. */
 .abas {
   max-width: 860px; margin: 0 auto;
-  display: flex; gap: 6px; padding: 6px 12px 12px;
-  overflow-x: auto;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 6px; padding: 6px 12px 12px;
 }
 .aba {
-  flex: 1 0 auto;
   border: 1px solid rgba(255,255,255,.45);
   background: rgba(255,255,255,.12);
   color: #fff;
-  padding: 9px 12px;
-  border-radius: 999px;
-  font-size: .9rem;
+  padding: 10px 4px;
+  border-radius: 12px;
+  font-size: .88rem;
   cursor: pointer;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.15;
+  min-height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  overflow-wrap: break-word;
 }
 .aba.ativa { background: #fff; color: var(--verde-escuro); font-weight: 700; }
 
@@ -191,7 +200,39 @@ main { max-width: 860px; margin: 0 auto; padding: 16px 12px 0; }
 
 .rodape { text-align: center; color: var(--texto-leve); font-size: .85rem; padding: 10px 16px 0; }
 
+/* ---------- Agenda de clientes ---------- */
+.botoes-linha { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.sugestoes { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.sugestoes:empty { margin-bottom: 0; }
+.sugestao {
+  font: inherit; font-size: .92rem; text-align: left;
+  padding: 11px 12px; min-height: 46px;
+  border: 1.5px solid var(--borda); border-radius: 9px;
+  background: #fff; cursor: pointer; color: var(--texto);
+}
+.sugestao:hover, .sugestao:focus { border-color: var(--verde); background: #f2fbf5; }
+.sugestao strong { color: var(--verde-escuro); }
+.form-rapido { margin-top: 14px; border-top: 1px dashed var(--borda); padding-top: 14px; }
+.aviso-picker {
+  background: #fff8e1; border: 1.5px solid var(--amarelo);
+  border-radius: 9px; padding: 11px 12px;
+  font-size: .88rem; margin-top: 12px; color: #5c4a00;
+}
+.lista-clientes { list-style: none; }
+.lista-clientes li {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 11px 4px; border-bottom: 1px solid var(--borda);
+}
+.lista-clientes li:last-child { border-bottom: none; }
+.cliente-info { flex: 1; min-width: 160px; }
+.cliente-nome { font-weight: 700; display: block; }
+.cliente-meta { color: var(--texto-leve); font-size: .85rem; display: block; }
+
 /* ---------- Responsivo ---------- */
+@media (max-width: 420px) {
+  .aba { font-size: .74rem; padding: 9px 1px; }
+  .abas { gap: 5px; padding-left: 8px; padding-right: 8px; }
+}
 @media (max-width: 560px) {
   .grid { grid-template-columns: 1fr; }
   .grid-add { grid-template-columns: 1fr; }

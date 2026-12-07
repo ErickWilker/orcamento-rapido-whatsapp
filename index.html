@@ -17,10 +17,11 @@
     </div>
   </div>
   <nav class="abas" aria-label="Navegação principal">
-    <button class="aba ativa" data-aba="novo">Novo Orçamento</button>
-    <button class="aba" data-aba="produtos">Produtos/Serviços</button>
-    <button class="aba" data-aba="historico">Histórico</button>
-    <button class="aba" data-aba="config">Configurações</button>
+    <button type="button" class="aba ativa" data-aba="novo" aria-selected="true">Novo Orçamento</button>
+    <button type="button" class="aba" data-aba="clientes" aria-selected="false">Clientes</button>
+    <button type="button" class="aba" data-aba="produtos" aria-selected="false">Produtos/Serviços</button>
+    <button type="button" class="aba" data-aba="historico" aria-selected="false">Histórico</button>
+    <button type="button" class="aba" data-aba="config" aria-selected="false">Configurações</button>
   </nav>
 </header>
 
@@ -30,6 +31,11 @@
   <section id="aba-novo" class="painel ativo">
     <div class="card">
       <h2>Dados do cliente</h2>
+      <label class="campo">
+        Buscar cliente na agenda
+        <input type="text" id="buscaCliente" placeholder="Digite o nome ou o telefone — ex.: Carlos" autocomplete="off">
+      </label>
+      <div id="sugestoesClientes" class="sugestoes"></div>
       <div class="grid">
         <label class="campo campo-largo">
           Nome do cliente *
@@ -39,6 +45,31 @@
           WhatsApp do cliente (com DDD)
           <input type="tel" id="clienteFone" placeholder="Ex.: 34 99999-0000" autocomplete="off">
         </label>
+      </div>
+      <div class="botoes-linha">
+        <button id="btnNovoClienteRapido" class="btn btn-secundario" type="button">＋ Novo cliente</button>
+        <button id="btnContatosCelularOrc" class="btn btn-secundario" type="button">📇 Selecionar dos contatos do celular</button>
+      </div>
+      <p id="pickerAvisoOrc" class="aviso-picker" hidden></p>
+      <div id="formClienteRapido" class="form-rapido" hidden>
+        <div class="grid">
+          <label class="campo campo-largo">
+            Nome do novo cliente *
+            <input type="text" id="ncNome" placeholder="Ex.: Carlos Silva" autocomplete="off">
+          </label>
+          <label class="campo">
+            WhatsApp (com DDD) *
+            <input type="tel" id="ncFone" placeholder="Ex.: 34 99999-0000" autocomplete="off">
+          </label>
+        </div>
+        <label class="campo">
+          Observação (veículo, empresa...)
+          <input type="text" id="ncObs" placeholder="Ex.: Gol G5 2012 — placa ABC1D23" autocomplete="off">
+        </label>
+        <div class="botoes-linha">
+          <button id="btnSalvarClienteRapido" class="btn btn-primario" type="button">Salvar na agenda e usar</button>
+          <button id="btnCancelarClienteRapido" class="btn btn-secundario" type="button">Cancelar</button>
+        </div>
       </div>
     </div>
 
@@ -121,6 +152,52 @@
         <button id="btnNovo" class="btn btn-perigo-leve" type="button">Novo orçamento</button>
       </div>
       <p id="feedback" class="feedback" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ============ ABA: CLIENTES ============ -->
+  <section id="aba-clientes" class="painel">
+    <div class="card">
+      <h2 id="clienteFormTitulo">Cadastrar cliente</h2>
+      <div class="grid">
+        <label class="campo campo-largo">
+          Nome *
+          <input type="text" id="cliNome" placeholder="Ex.: Carlos Silva" autocomplete="off">
+        </label>
+        <label class="campo">
+          WhatsApp / telefone (com DDD) *
+          <input type="tel" id="cliFone" placeholder="Ex.: 34 99999-0000" autocomplete="off">
+        </label>
+      </div>
+      <label class="campo">
+        Observação (veículo, empresa, preferência...)
+        <input type="text" id="cliObs" placeholder="Ex.: Gol G5 2012 — placa ABC1D23" autocomplete="off">
+      </label>
+      <div class="botoes-linha">
+        <button id="btnSalvarCliente" class="btn btn-primario" type="button">Salvar cliente</button>
+        <button id="btnCancelarEdicaoCliente" class="btn btn-secundario" type="button" hidden>Cancelar edição</button>
+      </div>
+      <p id="clientesFeedback" class="feedback" role="status"></p>
+    </div>
+    <div class="card">
+      <h2>Agenda de clientes</h2>
+      <label class="campo">
+        Buscar na agenda
+        <input type="text" id="cliBusca" placeholder="Nome ou telefone" autocomplete="off">
+      </label>
+      <div id="clientesVazio" class="vazio">Nenhum cliente na agenda ainda. Cadastre acima ou importe os contatos do celular.</div>
+      <ul id="clientesLista" class="lista-clientes"></ul>
+    </div>
+    <div class="card">
+      <h2>Trazer contatos do celular</h2>
+      <p class="ajuda">Por privacidade, nenhum site consegue ler a agenda inteira do seu celular sozinho. Você tem duas opções: <strong>selecionar um contato</strong> na tela do próprio celular (funciona no Android com Chrome) ou <strong>importar um arquivo</strong> de contatos exportado do celular — Android e iPhone exportam no formato <strong>.vcf</strong>; também aceitamos <strong>.csv</strong> simples (nome, telefone). Quem já estiver na agenda não é duplicado.</p>
+      <div class="botoes-linha">
+        <button id="btnContatosCelular" class="btn btn-primario" type="button">📇 Selecionar dos contatos do celular</button>
+        <button id="btnImportarContatos" class="btn btn-secundario" type="button">📥 Importar arquivo (.vcf ou .csv)</button>
+        <input type="file" id="arquivoContatos" accept=".vcf,.csv,text/vcard,text/csv" hidden>
+      </div>
+      <p id="pickerAvisoCli" class="aviso-picker" hidden></p>
+      <p id="importResumo" class="feedback" role="status"></p>
     </div>
   </section>
 
