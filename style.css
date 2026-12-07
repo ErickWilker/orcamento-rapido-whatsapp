@@ -1,0 +1,208 @@
+/* Orçamento Rápido para WhatsApp — mobile-first, pensado para uso no balcão pelo celular */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --verde: #128c4a;
+  --verde-whats: #25d366;
+  --verde-escuro: #0b6e39;
+  --azul: #14532d;
+  --fundo: #f2f5f3;
+  --card: #ffffff;
+  --texto: #1c2420;
+  --texto-leve: #5b6b61;
+  --borda: #d9e2dc;
+  --perigo: #b3261e;
+  --amarelo: #f6c343;
+  --raio: 12px;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.45;
+  padding-bottom: 24px;
+}
+
+/* ---------- Topo e abas ---------- */
+.topo {
+  background: linear-gradient(135deg, var(--verde-escuro), var(--verde));
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+}
+.topo-inner { max-width: 860px; margin: 0 auto; padding: 16px 16px 10px; }
+.topo h1 { font-size: 1.35rem; line-height: 1.2; }
+.subtitulo { font-size: .86rem; opacity: .92; margin-top: 2px; }
+
+.abas {
+  max-width: 860px; margin: 0 auto;
+  display: flex; gap: 6px; padding: 6px 12px 12px;
+  overflow-x: auto;
+}
+.aba {
+  flex: 1 0 auto;
+  border: 1px solid rgba(255,255,255,.45);
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  padding: 9px 12px;
+  border-radius: 999px;
+  font-size: .9rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.aba.ativa { background: #fff; color: var(--verde-escuro); font-weight: 700; }
+
+/* ---------- Estrutura ---------- */
+main { max-width: 860px; margin: 0 auto; padding: 16px 12px 0; }
+.painel { display: none; }
+.painel.ativo { display: block; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.card h2 { font-size: 1.05rem; margin-bottom: 12px; color: var(--azul); }
+.card hr { border: none; border-top: 1px solid var(--borda); margin: 16px 0; }
+.ajuda { color: var(--texto-leve); font-size: .88rem; }
+
+/* ---------- Campos ---------- */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-add { grid-template-columns: 1fr auto; align-items: end; }
+.campo { display: flex; flex-direction: column; gap: 5px; font-size: .88rem; font-weight: 600; margin-bottom: 12px; }
+.campo-largo { grid-column: span 1; }
+.grid .campo { margin-bottom: 0; }
+.campo input, .campo select, .campo textarea {
+  font: inherit; font-weight: 400;
+  padding: 11px 12px;
+  border: 1.5px solid var(--borda);
+  border-radius: 9px;
+  background: #fff;
+  width: 100%;
+  min-height: 46px;
+}
+.campo textarea { min-height: 0; resize: vertical; }
+.campo input:focus, .campo select:focus, .campo textarea:focus {
+  outline: none; border-color: var(--verde);
+  box-shadow: 0 0 0 3px rgba(18,140,74,.15);
+}
+.campo-qtd input { max-width: 90px; }
+
+.avulso { margin-top: 6px; }
+.avulso summary { cursor: pointer; color: var(--verde-escuro); font-weight: 600; font-size: .92rem; padding: 6px 0; }
+.avulso .grid { margin-top: 8px; }
+
+/* ---------- Botões ---------- */
+.btn {
+  font: inherit; font-weight: 700;
+  border: none; border-radius: 10px;
+  padding: 13px 18px;
+  cursor: pointer;
+  min-height: 48px;
+  transition: filter .15s ease, transform .05s ease;
+}
+.btn:active { transform: scale(.98); }
+.btn-primario { background: var(--verde); color: #fff; }
+.btn-primario:hover { filter: brightness(1.08); }
+.btn-secundario { background: #e8efea; color: var(--verde-escuro); border: 1.5px solid var(--borda); }
+.btn-secundario:hover { filter: brightness(.97); }
+.btn-whats { background: var(--verde-whats); color: #06351a; font-size: 1.02rem; }
+.btn-whats:hover { filter: brightness(1.05); }
+.btn-perigo-leve { background: #fdecea; color: var(--perigo); border: 1.5px solid #f3c6c2; }
+.btn-add { align-self: end; }
+
+/* ---------- Tabela de itens ---------- */
+.vazio { color: var(--texto-leve); font-size: .92rem; padding: 10px 0 2px; }
+.tabela { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .93rem; }
+.tabela th, .tabela td { padding: 9px 6px; border-bottom: 1px solid var(--borda); text-align: left; vertical-align: middle; }
+.tabela th { color: var(--texto-leve); font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; }
+.tabela td.num, .tabela th.num { text-align: right; }
+.qtd-controle { display: inline-flex; align-items: center; gap: 6px; }
+.qtd-controle button {
+  width: 30px; height: 30px; border-radius: 8px;
+  border: 1.5px solid var(--borda); background: #fff;
+  font-size: 1rem; font-weight: 700; cursor: pointer; color: var(--verde-escuro);
+}
+.btn-remover {
+  background: none; border: none; cursor: pointer;
+  color: var(--perigo); font-size: 1.05rem; padding: 6px;
+}
+
+/* ---------- Totais e ações ---------- */
+.totais { border-top: 2px solid var(--borda); margin-top: 6px; padding-top: 12px; }
+.linha-total { display: flex; justify-content: space-between; padding: 3px 0; font-size: .98rem; }
+.total-geral { font-size: 1.25rem; color: var(--verde-escuro); border-top: 1px dashed var(--borda); margin-top: 6px; padding-top: 8px; }
+.validade-txt { color: var(--texto-leve); font-size: .88rem; margin-top: 4px; }
+
+.acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.acoes .btn-whats { grid-column: 1 / -1; }
+.feedback { min-height: 1.2em; margin-top: 10px; font-size: .92rem; color: var(--verde-escuro); font-weight: 600; }
+.feedback.erro { color: var(--perigo); }
+
+/* ---------- Listas (catálogo e histórico) ---------- */
+.lista-produtos, .lista-historico { list-style: none; }
+.lista-produtos li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 4px; border-bottom: 1px solid var(--borda);
+}
+.lista-produtos li:last-child { border-bottom: none; }
+.prod-info { flex: 1; }
+.prod-nome { font-weight: 600; }
+.prod-preco { color: var(--verde-escuro); font-weight: 700; white-space: nowrap; }
+.btn-mini {
+  font: inherit; font-size: .83rem; font-weight: 700;
+  padding: 8px 11px; border-radius: 8px; cursor: pointer;
+  border: 1.5px solid var(--borda); background: #fff; color: var(--verde-escuro);
+}
+.btn-mini.perigo { color: var(--perigo); border-color: #f3c6c2; }
+
+.lista-historico li {
+  padding: 13px 4px; border-bottom: 1px solid var(--borda);
+}
+.lista-historico li:last-child { border-bottom: none; }
+.hist-topo { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.hist-cliente { font-weight: 700; }
+.hist-total { font-weight: 800; color: var(--verde-escuro); white-space: nowrap; }
+.hist-meta { color: var(--texto-leve); font-size: .85rem; margin: 2px 0 8px; }
+.hist-itens { font-size: .88rem; color: var(--texto-leve); margin-bottom: 9px; }
+.hist-acoes { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.chip {
+  font: inherit; font-size: .8rem; font-weight: 700;
+  padding: 6px 11px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--borda); background: #fff; color: var(--texto-leve);
+}
+.chip.sel-pendente { background: #fff4cf; border-color: var(--amarelo); color: #7a5b00; }
+.chip.sel-aprovado { background: #dff5e6; border-color: var(--verde); color: var(--verde-escuro); }
+.chip.sel-recusado { background: #fdecea; border-color: #f3c6c2; color: var(--perigo); }
+.hist-reenviar { margin-left: auto; }
+
+/* ---------- Resumo histórico ---------- */
+.resumo-historico { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.resumo-historico .card { margin-bottom: 0; text-align: center; padding: 14px 8px; }
+.mini-num { display: block; font-size: 1.2rem; font-weight: 800; color: var(--verde-escuro); }
+.mini-label { font-size: .78rem; color: var(--texto-leve); }
+
+.rodape { text-align: center; color: var(--texto-leve); font-size: .85rem; padding: 10px 16px 0; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .grid-add { grid-template-columns: 1fr; }
+  .campo-qtd input { max-width: none; }
+  .btn-add { width: 100%; }
+  .resumo-historico { grid-template-columns: 1fr; }
+  .topo h1 { font-size: 1.2rem; }
+  .tabela { font-size: .88rem; }
+  .hist-reenviar { margin-left: 0; }
+}
+@media (min-width: 561px) {
+  .grid-add { grid-template-columns: 1fr 110px auto; }
+  .grid-add .campo-largo { grid-column: auto; }
+}

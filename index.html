@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orçamento Rápido para WhatsApp</title>
+<meta name="description" content="Monte orçamentos em menos de 1 minuto e envie prontos pelo WhatsApp.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo-inner">
+    <div>
+      <h1 id="empresaNomeTopo">Minha Empresa</h1>
+      <p class="subtitulo">Orçamento rápido — monte e envie no WhatsApp em menos de 1 minuto</p>
+    </div>
+  </div>
+  <nav class="abas" aria-label="Navegação principal">
+    <button class="aba ativa" data-aba="novo">Novo Orçamento</button>
+    <button class="aba" data-aba="produtos">Produtos/Serviços</button>
+    <button class="aba" data-aba="historico">Histórico</button>
+    <button class="aba" data-aba="config">Configurações</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ ABA: NOVO ORÇAMENTO ============ -->
+  <section id="aba-novo" class="painel ativo">
+    <div class="card">
+      <h2>Dados do cliente</h2>
+      <div class="grid">
+        <label class="campo campo-largo">
+          Nome do cliente *
+          <input type="text" id="clienteNome" placeholder="Ex.: Carlos Silva" autocomplete="off">
+        </label>
+        <label class="campo">
+          WhatsApp do cliente (com DDD)
+          <input type="tel" id="clienteFone" placeholder="Ex.: 34 99999-0000" autocomplete="off">
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Adicionar item</h2>
+      <div class="grid grid-add">
+        <label class="campo campo-largo">
+          Produto / serviço
+          <select id="produtoSelect"></select>
+        </label>
+        <label class="campo campo-qtd">
+          Qtd.
+          <input type="number" id="itemQtd" value="1" min="1" step="1">
+        </label>
+        <button id="btnAddItem" class="btn btn-primario btn-add" type="button">+ Adicionar</button>
+      </div>
+      <details class="avulso">
+        <summary>Adicionar item avulso (que não está no catálogo)</summary>
+        <div class="grid grid-add">
+          <label class="campo campo-largo">
+            Descrição
+            <input type="text" id="avulsoNome" placeholder="Ex.: Mão de obra — troca de embreagem">
+          </label>
+          <label class="campo">
+            Preço (R$)
+            <input type="number" id="avulsoPreco" min="0" step="0.01" placeholder="0,00">
+          </label>
+          <label class="campo campo-qtd">
+            Qtd.
+            <input type="number" id="avulsoQtd" value="1" min="1" step="1">
+          </label>
+          <button id="btnAddAvulso" class="btn btn-secundario btn-add" type="button">+ Adicionar avulso</button>
+        </div>
+      </details>
+
+      <div id="itensVazio" class="vazio">Nenhum item ainda. Adicione o primeiro item acima.</div>
+      <table id="itensTabela" class="tabela" hidden>
+        <thead>
+          <tr><th>Item</th><th>Qtd.</th><th>Preço</th><th>Subtotal</th><th></th></tr>
+        </thead>
+        <tbody id="itensCorpo"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Fechamento</h2>
+      <div class="grid">
+        <label class="campo">
+          Desconto
+          <input type="number" id="descontoValor" min="0" step="0.01" value="0">
+        </label>
+        <label class="campo">
+          Tipo do desconto
+          <select id="descontoTipo">
+            <option value="pct">% (porcentagem)</option>
+            <option value="brl">R$ (valor fixo)</option>
+          </select>
+        </label>
+        <label class="campo">
+          Validade (dias)
+          <input type="number" id="validadeDias" min="1" step="1" value="7">
+        </label>
+      </div>
+      <label class="campo">
+        Observações
+        <textarea id="observacoes" rows="2" placeholder="Ex.: Pagamento no Pix ou cartão em até 3x. Garantia de 90 dias na mão de obra."></textarea>
+      </label>
+
+      <div class="totais">
+        <div class="linha-total"><span>Subtotal</span><strong id="txtSubtotal">R$ 0,00</strong></div>
+        <div class="linha-total"><span>Desconto</span><strong id="txtDesconto">− R$ 0,00</strong></div>
+        <div class="linha-total total-geral"><span>TOTAL</span><strong id="txtTotal">R$ 0,00</strong></div>
+        <p class="validade-txt" id="txtValidade"></p>
+      </div>
+
+      <div class="acoes">
+        <button id="btnWhats" class="btn btn-whats" type="button">📲 Enviar no WhatsApp</button>
+        <button id="btnCopiar" class="btn btn-secundario" type="button">📋 Copiar texto</button>
+        <button id="btnImprimir" class="btn btn-secundario" type="button">🖨️ Imprimir / PDF</button>
+        <button id="btnNovo" class="btn btn-perigo-leve" type="button">Novo orçamento</button>
+      </div>
+      <p id="feedback" class="feedback" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ============ ABA: PRODUTOS ============ -->
+  <section id="aba-produtos" class="painel">
+    <div class="card">
+      <h2 id="produtoFormTitulo">Cadastrar produto / serviço</h2>
+      <div class="grid grid-add">
+        <label class="campo campo-largo">
+          Nome *
+          <input type="text" id="prodNome" placeholder="Ex.: Troca de óleo + filtro">
+        </label>
+        <label class="campo">
+          Preço (R$) *
+          <input type="number" id="prodPreco" min="0" step="0.01" placeholder="0,00">
+        </label>
+        <button id="btnSalvarProduto" class="btn btn-primario btn-add" type="button">Salvar</button>
+        <button id="btnCancelarEdicao" class="btn btn-secundario btn-add" type="button" hidden>Cancelar edição</button>
+      </div>
+      <p id="produtoFeedback" class="feedback" role="status"></p>
+    </div>
+    <div class="card">
+      <h2>Catálogo</h2>
+      <div id="catalogoVazio" class="vazio">Nenhum produto cadastrado.</div>
+      <ul id="catalogoLista" class="lista-produtos"></ul>
+    </div>
+  </section>
+
+  <!-- ============ ABA: HISTÓRICO ============ -->
+  <section id="aba-historico" class="painel">
+    <div class="resumo-historico">
+      <div class="card mini">
+        <span class="mini-num" id="resumoAprovadosMes">R$ 0,00</span>
+        <span class="mini-label">Aprovados neste mês</span>
+      </div>
+      <div class="card mini">
+        <span class="mini-num" id="resumoQtdAprovados">0</span>
+        <span class="mini-label">Orçamentos aprovados (mês)</span>
+      </div>
+      <div class="card mini">
+        <span class="mini-num" id="resumoQtdPendentes">0</span>
+        <span class="mini-label">Pendentes aguardando retorno</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Orçamentos enviados</h2>
+      <div id="historicoVazio" class="vazio">Nenhum orçamento enviado ainda. Envie o primeiro na aba “Novo Orçamento”.</div>
+      <ul id="historicoLista" class="lista-historico"></ul>
+    </div>
+  </section>
+
+  <!-- ============ ABA: CONFIGURAÇÕES ============ -->
+  <section id="aba-config" class="painel">
+    <div class="card">
+      <h2>Configurações da empresa</h2>
+      <label class="campo">
+        Nome da empresa
+        <input type="text" id="cfgEmpresa" placeholder="Ex.: Auto Peças Ribeiro — Uberaba/MG">
+      </label>
+      <div class="grid">
+        <label class="campo">
+          Telefone / WhatsApp da empresa
+          <input type="tel" id="cfgFone" placeholder="Ex.: (34) 3333-0000">
+        </label>
+        <label class="campo">
+          Validade padrão dos orçamentos (dias)
+          <input type="number" id="cfgValidade" min="1" step="1" value="7">
+        </label>
+      </div>
+      <button id="btnSalvarConfig" class="btn btn-primario" type="button">Salvar configurações</button>
+      <p id="configFeedback" class="feedback" role="status"></p>
+      <hr>
+      <p class="ajuda">Os dados ficam salvos neste aparelho/navegador (localStorage) e o app funciona offline. O nome da empresa aparece no topo, na mensagem do WhatsApp e no orçamento impresso.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <p>Orçamento Rápido para WhatsApp — responda o cliente antes do concorrente.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
